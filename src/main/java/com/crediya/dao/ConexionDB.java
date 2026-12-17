@@ -5,9 +5,11 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class ConexionDB {
-    private static final String URL = "jdbc:mysql://localhost:3307/crediya_db?useSSL=false&serverTimezone=UTC";
-    private static final String USUARIO = "root";
-    private static final String PASSWORD = "admin";
+    // La configuración se lee de variables de entorno para no dejar credenciales en el repositorio.
+    private static final String URL = System.getenv().getOrDefault("CREDIYA_DB_URL",
+            "jdbc:mysql://localhost:3306/crediya_db?useSSL=false&serverTimezone=UTC");
+    private static final String USUARIO = System.getenv().getOrDefault("CREDIYA_DB_USER", "root");
+    private static final String PASSWORD = System.getenv().getOrDefault("CREDIYA_DB_PASSWORD", "");
     
     private static Connection conexion = null;
     
